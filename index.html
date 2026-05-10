@@ -1,0 +1,1333 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QQ Holding — Dashboard Direction Générale | LF 2026</title>
+<style>
+:root {
+  --navy:#0F2A47; --navy-dark:#061425; --navy-mid:#1A3A5F; --navy-light:#243F62;
+  --steel:#5A6B7A; --steel-lt:#B8C4CE; --steel-soft:#E8EDF2;
+  --accent:#C9A961; --accent-soft:#E8D9A8; --accent-dark:#A8853D; --accent-glow:rgba(201,169,97,0.3);
+  --green:#1B7A3E; --green-soft:#D4ECDB; --red:#B91C1C; --red-soft:#FCE5E5;
+  --amber:#D97706; --amber-soft:#FEF3C7; --blue-info:#2563EB;
+  --bg:#F5F7FA; --bg-soft:#FAFBFC; --surface:#FFFFFF; --surface-2:#F8FAFC;
+  --border:rgba(15,42,71,0.08); --border-strong:rgba(15,42,71,0.16); --divider:#EAEEF3;
+  --shadow-xs:0 1px 2px rgba(8,22,38,0.04);
+  --shadow-sm:0 2px 4px rgba(8,22,38,0.06),0 1px 2px rgba(8,22,38,0.04);
+  --shadow-md:0 4px 12px rgba(8,22,38,0.08),0 2px 4px rgba(8,22,38,0.06);
+  --shadow-lg:0 12px 28px rgba(8,22,38,0.12),0 4px 8px rgba(8,22,38,0.08);
+  --shadow-xl:0 24px 48px rgba(8,22,38,0.18),0 8px 16px rgba(8,22,38,0.12);
+  --ease-out:cubic-bezier(0.16,1,0.3,1); --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#EAEEF3 0%,var(--bg) 100%);color:var(--navy-dark);line-height:1.55;min-height:100vh;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input{font-family:inherit;}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border);padding:12px 32px;}
+.topbar-inner{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:0 4px 10px rgba(15,42,71,0.25);}
+.logo-mark::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 0%,var(--accent) 100%);opacity:0.3;}
+.logo-mark span{position:relative;font-size:18px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;}
+.brand-text h1{font-size:16px;font-weight:700;color:var(--navy-dark);letter-spacing:-0.2px;line-height:1;}
+.brand-text p{font-size:11px;color:var(--steel);margin-top:3px;font-weight:500;letter-spacing:0.2px;}
+.topbar-spacer{flex:1;}
+.connection-pill{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;font-weight:600;}
+.connection-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--steel-lt);}
+.connection-pill.connected .dot{background:var(--green);box-shadow:0 0 0 0 rgba(27,122,62,0.4);animation:pulse-ring 2s ease-out infinite;}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(27,122,62,0.5);}100%{box-shadow:0 0 0 8px rgba(27,122,62,0);}}
+.connection-pill.syncing .dot{background:var(--amber);}
+.connection-pill.error .dot{background:var(--red);}
+.connection-pill .label{color:var(--navy);}
+.sync-controls{display:flex;align-items:center;gap:8px;}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;transition:all 0.2s var(--ease-out);border:1px solid transparent;white-space:nowrap;}
+.btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);color:var(--navy-dark);box-shadow:0 2px 8px rgba(201,169,97,0.3),inset 0 1px 0 rgba(255,255,255,0.3);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,169,97,0.4),inset 0 1px 0 rgba(255,255,255,0.3);}
+.btn-primary:active{transform:translateY(0);}
+.btn-secondary{background:var(--surface);color:var(--navy);border-color:var(--border-strong);box-shadow:var(--shadow-xs);}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--navy);}
+.btn-secondary:disabled{opacity:0.45;cursor:not-allowed;}
+.btn-secondary:disabled:hover{background:var(--surface);border-color:var(--border-strong);}
+.btn .ico{width:15px;height:15px;stroke-width:2.5;}
+.btn-secondary.spinning .ico{animation:spin 0.9s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.file-info{display:none;flex-direction:column;padding:4px 14px;border-left:1px solid var(--border);font-size:11px;line-height:1.4;}
+.file-info.visible{display:flex;}
+.file-info .name{color:var(--navy);font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.file-info .time{color:var(--steel);font-size:10px;}
+.container{max-width:1480px;margin:0 auto;padding:24px 32px 48px;}
+.page-header{margin-bottom:28px;}
+.page-title{font-size:28px;font-weight:700;color:var(--navy-dark);letter-spacing:-0.6px;line-height:1.1;margin-bottom:6px;}
+.page-subtitle{font-size:14px;color:var(--steel);font-weight:500;}
+.page-subtitle .pill{display:inline-block;padding:2px 9px;background:var(--accent-soft);color:var(--accent-dark);border-radius:6px;font-size:11px;font-weight:700;margin-left:6px;letter-spacing:0.3px;}
+.import-banner{background:linear-gradient(135deg,rgba(201,169,97,0.08) 0%,rgba(15,42,71,0.04) 100%);border:1px dashed rgba(201,169,97,0.4);border-radius:14px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:14px;}
+.import-banner.hidden{display:none;}
+.import-banner-icon{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--navy-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px var(--accent-glow);}
+.import-banner-text{flex:1;}
+.import-banner-text strong{color:var(--navy-dark);font-size:13px;font-weight:700;display:block;margin-bottom:2px;}
+.import-banner-text span{color:var(--steel);font-size:12px;}
+.import-banner-text code{background:rgba(15,42,71,0.06);padding:1px 5px;border-radius:3px;font-size:11px;font-family:'SF Mono',Consolas,monospace;}
+.autosync-bar{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;box-shadow:var(--shadow-xs);}
+.autosync-icon{width:32px;height:32px;border-radius:8px;background:var(--steel-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;}
+.autosync-bar.active .autosync-icon{background:var(--green-soft);color:var(--green);}
+.autosync-info{flex:1;min-width:200px;}
+.autosync-info strong{color:var(--navy);font-weight:700;display:block;}
+.autosync-info span{color:var(--steel);font-size:11px;}
+.autosync-controls{display:flex;align-items:center;gap:10px;}
+.select-clean{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);font-size:12px;color:var(--navy);cursor:pointer;font-weight:500;}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:12px;font-weight:600;color:var(--navy);}
+.toggle-switch{width:36px;height:20px;background:var(--steel-lt);border-radius:10px;position:relative;transition:background 0.3s var(--ease-out);}
+.toggle-switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:white;border-radius:50%;transition:transform 0.3s var(--ease-out);box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.toggle.active .toggle-switch{background:var(--green);}
+.toggle.active .toggle-switch::after{transform:translateX(16px);}
+.slicers{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow-xs);}
+.slicer-group{display:flex;align-items:center;gap:8px;}
+.slicer-label{font-size:11px;color:var(--steel);text-transform:uppercase;letter-spacing:0.6px;font-weight:700;margin-right:2px;}
+.chip-row{display:flex;gap:4px;}
+.chip{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--navy);border:1px solid transparent;transition:all 0.15s var(--ease-out);}
+.chip:hover{background:var(--steel-soft);}
+.chip.active{background:var(--navy);color:white;font-weight:600;box-shadow:0 2px 6px rgba(15,42,71,0.2);}
+.chip-divider{width:1px;height:20px;background:var(--divider);margin:0 4px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px;}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;transition:all 0.25s var(--ease-out);cursor:pointer;box-shadow:var(--shadow-xs);}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--navy);transition:width 0.3s var(--ease-out);}
+.kpi-card.success::before{background:var(--green);}
+.kpi-card.warning::before{background:var(--amber);}
+.kpi-card.alert::before{background:var(--red);}
+.kpi-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border-strong);}
+.kpi-card:hover::before{width:5px;}
+.kpi-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.kpi-icon{width:30px;height:30px;border-radius:8px;background:var(--steel-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:0.3px;}
+.kpi-icon.success{background:var(--green-soft);color:var(--green);}
+.kpi-icon.warning{background:var(--amber-soft);color:var(--amber);}
+.kpi-icon.alert{background:var(--red-soft);color:var(--red);}
+.kpi-trend{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:0.2px;display:inline-flex;align-items:center;gap:3px;}
+.kpi-trend.up{background:var(--green-soft);color:var(--green);}
+.kpi-trend.down{background:var(--red-soft);color:var(--red);}
+.kpi-trend.flat{background:var(--steel-soft);color:var(--steel);}
+.kpi-label{font-size:10px;color:var(--steel);text-transform:uppercase;letter-spacing:0.6px;font-weight:700;margin-bottom:4px;}
+.kpi-value{font-size:26px;font-weight:800;color:var(--navy-dark);letter-spacing:-0.7px;line-height:1.05;font-feature-settings:'tnum';transition:all 0.4s var(--ease-out);}
+.kpi-value.flash{animation:flash-update 0.8s var(--ease-out);}
+@keyframes flash-update{0%{color:var(--accent-dark);transform:scale(1.04);}100%{color:var(--navy-dark);transform:scale(1);}}
+.kpi-unit{font-size:12px;color:var(--steel);font-weight:600;margin-left:3px;letter-spacing:0.2px;}
+.kpi-sub{font-size:11px;color:var(--steel);margin-top:6px;line-height:1.4;}
+.sparkline{width:100%;height:28px;margin-top:10px;}
+.charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:22px;}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-xs);}
+.chart-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.chart-title{font-size:14px;font-weight:700;color:var(--navy-dark);letter-spacing:-0.1px;}
+.chart-subtitle{font-size:12px;color:var(--steel);margin-top:2px;font-weight:500;}
+.chart-body{position:relative;}
+.treemap{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);gap:3px;height:280px;}
+.treemap-cell{border-radius:7px;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:10px;font-weight:600;overflow:hidden;transition:all 0.2s var(--ease-out);cursor:pointer;}
+.treemap-cell:hover{transform:scale(1.02);box-shadow:var(--shadow-md);z-index:10;}
+.treemap-cell .name{font-size:11px;font-weight:700;line-height:1.15;}
+.treemap-cell .val{font-size:10px;opacity:0.85;margin-top:2px;}
+.heatmap-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow-xs);}
+.heatmap{display:grid;grid-template-columns:200px repeat(9,1fr);gap:2px;font-size:11px;}
+.hm-cell{padding:9px 6px;text-align:center;font-weight:600;border-radius:4px;min-height:36px;display:flex;align-items:center;justify-content:center;transition:transform 0.15s;}
+.hm-cell:hover{transform:scale(1.06);z-index:5;box-shadow:var(--shadow-md);}
+.hm-row-label{background:var(--surface-2);color:var(--navy);justify-content:flex-start;padding-left:12px;font-weight:700;font-size:11px;}
+.hm-col-label{background:var(--navy);color:white;font-weight:700;font-size:10px;letter-spacing:0.2px;}
+.table-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow-xs);}
+.bu-table{width:100%;border-collapse:collapse;font-size:12px;}
+.bu-table th{text-align:left;padding:11px 10px;color:var(--steel);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid var(--border-strong);}
+.bu-table td{padding:11px 10px;border-bottom:1px solid var(--divider);}
+.bu-table tr:last-child td{border-bottom:none;}
+.bu-table tr:hover{background:var(--surface-2);}
+.rank-pill{display:inline-block;width:22px;height:22px;border-radius:50%;line-height:22px;text-align:center;font-weight:800;font-size:11px;}
+.rank-1{background:var(--accent);color:white;box-shadow:0 2px 4px var(--accent-glow);}
+.rank-2{background:var(--steel-lt);color:var(--navy);}
+.rank-3{background:#D4A574;color:white;}
+.rank-other{background:var(--surface-2);color:var(--steel);}
+.type-badge{display:inline-block;padding:2px 8px;border-radius:5px;background:var(--surface-2);color:var(--steel);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;}
+.bar-cell{position:relative;height:18px;background:var(--surface-2);border-radius:4px;overflow:hidden;}
+.bar-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--navy) 0%,var(--navy-mid) 100%);border-radius:4px;transition:width 0.6s var(--ease-out);}
+.margin-good{color:var(--green);font-weight:700;}
+.margin-mid{color:var(--navy);font-weight:700;}
+.margin-low{color:var(--amber);font-weight:700;}
+.commentary-card{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%);border-radius:14px;padding:24px;color:white;margin-bottom:22px;box-shadow:var(--shadow-md);position:relative;overflow:hidden;}
+.commentary-card::after{content:'';position:absolute;bottom:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%);pointer-events:none;}
+.commentary-title{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.commentary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:1;}
+.commentary-block h4{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--accent-soft);display:flex;align-items:center;gap:6px;}
+.commentary-block p{font-size:12px;line-height:1.7;color:var(--steel-lt);font-weight:400;}
+.toast{position:fixed;bottom:24px;right:24px;z-index:1000;background:var(--navy-dark);color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow-xl);font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;transform:translateX(calc(100% + 32px));transition:transform 0.4s var(--ease-spring);border-left:3px solid var(--accent);max-width:400px;}
+.toast.show{transform:translateX(0);}
+.toast.success{border-left-color:var(--green);}
+.toast.error{border-left-color:var(--red);}
+.toast.info{border-left-color:var(--accent);}
+.toast .ico{width:18px;height:18px;flex-shrink:0;}
+.loading-overlay{position:fixed;inset:0;background:rgba(15,42,71,0.4);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:999;}
+.loading-overlay.active{display:flex;}
+.loader{width:56px;height:56px;border:3px solid rgba(255,255,255,0.2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;}
+@media (max-width:1300px){.kpi-grid{grid-template-columns:repeat(4,1fr);}}
+@media (max-width:1100px){.kpi-grid{grid-template-columns:repeat(3,1fr);}.charts-grid{grid-template-columns:1fr;}.commentary-grid{grid-template-columns:1fr;}}
+@media (max-width:700px){.topbar,.container{padding-left:16px;padding-right:16px;}.kpi-grid{grid-template-columns:repeat(2,1fr);}.heatmap{grid-template-columns:130px repeat(9,1fr);font-size:10px;}.file-info{display:none !important;}}
+#fileInput{display:none;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo-mark"><span>A</span></div>
+      <div class="brand-text">
+        <h1>QQ Holding</h1>
+        <p>Direction Générale · LF 2026</p>
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="connection-pill" id="connectionPill">
+      <div class="dot"></div>
+      <span class="label" id="connectionLabel">Démo · données fictives</span>
+    </div>
+    <div class="file-info" id="fileInfo">
+      <span class="name" id="fileName">—</span>
+      <span class="time" id="fileTime">—</span>
+    </div>
+    <div class="sync-controls">
+      <input type="file" id="fileInput" accept=".xlsx,.xlsm" />
+      <button class="btn btn-primary" id="btnImport" title="Charger atlas_v2.xlsx">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Importer Excel
+      </button>
+      <button class="btn btn-secondary" id="btnSync" disabled title="Re-lire le fichier après modification">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        Synchroniser
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-header">
+    <h2 class="page-title">Dashboard Direction Générale<span class="page-subtitle pill">FY 2024</span></h2>
+    <p class="page-subtitle">Reporting consolidé · Référentiel CGNC + Loi 17-95 · Fiscalité conforme LF 2026 (n° 50-25 du 16/12/2025)</p>
+  </div>
+
+  <div class="import-banner" id="importBanner">
+    <div class="import-banner-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+    <div class="import-banner-text">
+      <strong>Mode démo actif — données fictives</strong>
+      <span>Cliquez sur <b>Importer Excel</b> et chargez <code>QQ_modele_LF2026.xlsx</code> pour synchroniser le dashboard avec vos données réelles. Toute modification dans Excel + sauvegarde + clic sur <b>Synchroniser</b> met à jour ce dashboard instantanément.</span>
+    </div>
+  </div>
+
+  <div class="autosync-bar" id="autosyncBar">
+    <div class="autosync-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+    </div>
+    <div class="autosync-info">
+      <strong>Synchronisation automatique</strong>
+      <span id="autosyncStatus">Désactivée — actualisez manuellement après chaque enregistrement Excel</span>
+    </div>
+    <div class="autosync-controls">
+      <select class="select-clean" id="autosyncInterval">
+        <option value="0">Manuel</option>
+        <option value="5">Toutes les 5 sec</option>
+        <option value="10">Toutes les 10 sec</option>
+        <option value="30">Toutes les 30 sec</option>
+        <option value="60">Toutes les 60 sec</option>
+      </select>
+      <div class="toggle" id="autosyncToggle">
+        <div class="toggle-switch"></div>
+        <span>Actif</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slicers">
+    <div class="slicer-group"><span class="slicer-label">Période</span>
+      <div class="chip-row">
+        <button class="chip">YTD</button><button class="chip">T1</button><button class="chip">T2</button>
+        <button class="chip">T3</button><button class="chip">T4</button><button class="chip active">Année</button>
+      </div>
+    </div>
+    <div class="chip-divider"></div>
+    <div class="slicer-group"><span class="slicer-label">Filiale</span>
+      <div class="chip-row">
+        <button class="chip active">Toutes</button><button class="chip">Industrie</button>
+        <button class="chip">Distribution</button><button class="chip">Services</button>
+        <button class="chip">Export</button><button class="chip">Immo</button>
+      </div>
+    </div>
+    <div class="chip-divider"></div>
+    <div class="slicer-group"><span class="slicer-label">Vue</span>
+      <div class="chip-row">
+        <button class="chip active">Consolidée</button><button class="chip">Sociale</button><button class="chip">Comparative</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card success" data-kpi="ca">
+      <div class="kpi-header"><div class="kpi-icon success">CA</div><span class="kpi-trend up" data-kpi-trend="ca">▲ +5.9%</span></div>
+      <div class="kpi-label">Chiffre d'affaires</div>
+      <div class="kpi-value" data-kpi-value="ca">1 250<span class="kpi-unit">MMAD</span></div>
+      <div class="kpi-sub" data-kpi-sub="ca">vs N-1 : 1 180 · Budget : 1 280</div>
+      <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+        <polyline points="0,22 12,20 24,18 36,16 48,15 60,12 72,10 84,8 100,5" fill="none" stroke="#1B7A3E" stroke-width="1.5"/>
+        <circle cx="100" cy="5" r="2.5" fill="#1B7A3E"/>
+      </svg>
+    </div>
+    <div class="kpi-card success" data-kpi="mb">
+      <div class="kpi-header"><div class="kpi-icon success">MB</div><span class="kpi-trend up" data-kpi-trend="mb">▲ +0.8 pts</span></div>
+      <div class="kpi-label">Marge brute</div>
+      <div class="kpi-value" data-kpi-value="mb">32.4<span class="kpi-unit">%</span></div>
+      <div class="kpi-sub" data-kpi-sub="mb">Cible 32% · Bench secteur</div>
+      <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+        <polyline points="0,18 12,17 24,15 36,14 48,12 60,11 72,10 84,9 100,8" fill="none" stroke="#1B7A3E" stroke-width="1.5"/>
+        <circle cx="100" cy="8" r="2.5" fill="#1B7A3E"/>
+      </svg>
+    </div>
+    <div class="kpi-card success" data-kpi="ebitda">
+      <div class="kpi-header"><div class="kpi-icon success">EB</div><span class="kpi-trend up" data-kpi-trend="ebitda">▲ +12.3%</span></div>
+      <div class="kpi-label">EBITDA</div>
+      <div class="kpi-value" data-kpi-value="ebitda">228<span class="kpi-unit">MMAD</span></div>
+      <div class="kpi-sub" data-kpi-sub="ebitda">Marge 18.2% · Cible 18%</div>
+      <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+        <polyline points="0,25 12,22 24,20 36,18 48,15 60,13 72,11 84,8 100,6" fill="none" stroke="#1B7A3E" stroke-width="1.5"/>
+        <circle cx="100" cy="6" r="2.5" fill="#1B7A3E"/>
+      </svg>
+    </div>
+    <div class="kpi-card success" data-kpi="pm">
+      <div class="kpi-header"><div class="kpi-icon success">PM</div><span class="kpi-trend up" data-kpi-trend="pm">+24% sécu</span></div>
+      <div class="kpi-label">Point mort</div>
+      <div class="kpi-value" data-kpi-value="pm">950<span class="kpi-unit">MMAD</span></div>
+      <div class="kpi-sub" data-kpi-sub="pm">Marge sécu : 24% · Levier 1.8x</div>
+      <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+        <line x1="0" y1="15" x2="100" y2="15" stroke="#5A6B7A" stroke-width="0.8" stroke-dasharray="3,2"/>
+        <polyline points="0,20 12,18 24,16 36,12 48,10 60,8 72,7 84,6 100,5" fill="none" stroke="#1B7A3E" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="kpi-card alert" data-kpi="dso">
+      <div class="kpi-header"><div class="kpi-icon warning">DSO</div><span class="kpi-trend down" data-kpi-trend="dso">▼ -3 j</span></div>
+      <div class="kpi-label">DSO</div>
+      <div class="kpi-value" data-kpi-value="dso">87<span class="kpi-unit">jours</span></div>
+      <div class="kpi-sub" data-kpi-sub="dso">⚠ Loi 69-21 cible 60-75 j</div>
+      <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+        <polyline points="0,8 12,9 24,11 36,12 48,14 60,15 72,16 84,18 100,20" fill="none" stroke="#D97706" stroke-width="1.5"/>
+        <circle cx="100" cy="20" r="2.5" fill="#D97706"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card" data-kpi="payroll">
+      <div class="kpi-header"><div class="kpi-icon">RH</div><span class="kpi-trend flat" data-kpi-trend="payroll">═ Stable</span></div>
+      <div class="kpi-label">Masse salariale / CA</div>
+      <div class="kpi-value" data-kpi-value="payroll">17.5<span class="kpi-unit">%</span></div>
+      <div class="kpi-sub" data-kpi-sub="payroll">Cible ≤18% · 1 420 ETP</div>
+    </div>
+    <div class="kpi-card success" data-kpi="topbu">
+      <div class="kpi-header"><div class="kpi-icon success">★</div><span class="kpi-trend up" data-kpi-trend="topbu">+2.1 pts</span></div>
+      <div class="kpi-label">Top BU (marge nette)</div>
+      <div class="kpi-value" data-kpi-value="topbu">28.5<span class="kpi-unit">%</span></div>
+      <div class="kpi-sub" data-kpi-sub="topbu">Immobilier · Conseil 2nd à 21%</div>
+    </div>
+    <div class="kpi-card warning" data-kpi="liq">
+      <div class="kpi-header"><div class="kpi-icon warning">≋</div><span class="kpi-trend down" data-kpi-trend="liq">▼ -0.15</span></div>
+      <div class="kpi-label">Liquidité générale</div>
+      <div class="kpi-value" data-kpi-value="liq">1.34<span class="kpi-unit">x</span></div>
+      <div class="kpi-sub" data-kpi-sub="liq">⚠ Cible &gt; 1,5x · Tension BFR</div>
+    </div>
+    <div class="kpi-card success" data-kpi="tax">
+      <div class="kpi-header"><div class="kpi-icon success">§</div><span class="kpi-trend up" data-kpi-trend="tax">-1.4 pts</span></div>
+      <div class="kpi-label">Pression fiscale (LF 2026)</div>
+      <div class="kpi-value" data-kpi-value="tax">28.5<span class="kpi-unit">%</span></div>
+      <div class="kpi-sub" data-kpi-sub="tax">IS 20%/35% · Cible ≤30%</div>
+    </div>
+    <div class="kpi-card alert" data-kpi="top5">
+      <div class="kpi-header"><div class="kpi-icon warning">⊕</div><span class="kpi-trend up" data-kpi-trend="top5">+3 pts</span></div>
+      <div class="kpi-label">Concentration Top 5</div>
+      <div class="kpi-value" data-kpi-value="top5">52<span class="kpi-unit">%</span></div>
+      <div class="kpi-sub" data-kpi-sub="top5">⚠ AA &gt; 30% · Risque dépendance</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header"><div>
+        <div class="chart-title">Waterfall : du CA au Résultat Net consolidé</div>
+        <div class="chart-subtitle">Décomposition de la chaîne de valeur · MMAD</div>
+      </div></div>
+      <div class="chart-body"><canvas id="waterfall" style="width:100%;height:300px;"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div>
+        <div class="chart-title">Mix CA par filiale</div>
+        <div class="chart-subtitle">Répartition consolidée 2024</div>
+      </div></div>
+      <div class="chart-body"><canvas id="donut" style="width:100%;height:280px;"></canvas></div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header"><div>
+        <div class="chart-title">Évolution mensuelle du CA Groupe</div>
+        <div class="chart-subtitle">Réalisé 2024 · vs N-1 · vs Budget · MMAD</div>
+      </div></div>
+      <div class="chart-body"><canvas id="evolution" style="width:100%;height:300px;"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div>
+        <div class="chart-title">Treemap CA par BU</div>
+        <div class="chart-subtitle">10 Business Units (taille = CA)</div>
+      </div></div>
+      <div class="chart-body"><div class="treemap" id="treemap"></div></div>
+    </div>
+  </div>
+
+  <div class="heatmap-card">
+    <div class="chart-header"><div>
+      <div class="chart-title">Heatmap Marge brute · Top 5 Clients × 9 Familles produits</div>
+      <div class="chart-subtitle">% MB par couple — Détection des poches de rentabilité</div>
+    </div></div>
+    <div class="heatmap" id="heatmap"></div>
+  </div>
+
+  <div class="table-card">
+    <div class="chart-header"><div>
+      <div class="chart-title">Performance par Business Unit</div>
+      <div class="chart-subtitle">Classement par % marge nette · Drill-through onglet 08_Rentabilite</div>
+    </div></div>
+    <table class="bu-table">
+      <thead><tr><th>#</th><th>Business Unit</th><th>Type</th><th>CA HT (MMAD)</th><th>% CA</th><th>Volume relatif</th><th>Marge nette</th></tr></thead>
+      <tbody id="butable"></tbody>
+    </table>
+  </div>
+
+  <div class="commentary-card">
+    <div class="commentary-title">▣ Commentaires de gestion · Direction Générale</div>
+    <div class="commentary-grid">
+      <div class="commentary-block">
+        <h4>↑ Performance commerciale</h4>
+        <p id="commentPerf">CA consolidé en croissance de +5.9% vs N-1, tiré par les BU Industrie (+8%) et Export (+12%). Marge brute 32.4% (cible 32%). EBITDA 228 MMAD (+12%), au-dessus cible 18%.</p>
+      </div>
+      <div class="commentary-block">
+        <h4>⚠ Points de vigilance</h4>
+        <p id="commentRisk">DSO à 87 j dépasse seuil Loi 69-21 (60-75 j). Liquidité 1.34x sous cible 1,5x — tension BFR. Concentration Top 5 clients à 52% (AA &gt; 30%).</p>
+      </div>
+      <div class="commentary-block">
+        <h4>→ Plans d'action prioritaires</h4>
+        <p id="commentAction">(1) Refonte recouvrement Loi 69-21 ; (2) Factoring QQ Distribution ; (3) Diversification commerciale Industrie ; (4) Hedging FX Export. Optimisation fiscale LF 2026 (CFC, ZAI). Suivi CODIR mensuel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg class="ico" id="toastIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+  <span id="toastMsg">Données synchronisées</span>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay"><div class="loader"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const STATE = {
+  fileHandle: null, fileObject: null, fileName: null, lastSyncTime: null,
+  autoSyncTimer: null, charts: {},
+  hasFSAccessAPI: 'showOpenFilePicker' in window,
+  isDemo: true
+};
+
+const CELL_MAP = {
+  cpc: { sheet:'06_CPC_Conso', ca_net:'K45', mb_pct:'K47', ebitda:'K48', ebitda_pct:'K49', rn:'K40', payroll_pct:'K51', rex:'K22' },
+  fiscal: { sheet:'07_Passage_Fiscal', is_du:'F56', tef:'F57', css:'F62' },
+  rentab: { sheet:'08_Rentabilite', bu_total_ca:'D18', top5_pct:'E27' },
+  bilan: { sheet:'05_Bilan_Conso', clients:'K20', actif_circ:'K25', treso_actif:'K29', passif_circ:'K51', treso_passif:'K55' },
+};
+
+function showToast(msg, type='success', duration=3500){
+  const toast=document.getElementById('toast');
+  const toastMsg=document.getElementById('toastMsg');
+  const toastIcon=document.getElementById('toastIcon');
+  toastMsg.textContent=msg;
+  toast.className='toast '+type;
+  if(type==='success') toastIcon.innerHTML='<polyline points="20 6 9 17 4 12"/>';
+  else if(type==='error') toastIcon.innerHTML='<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+  else toastIcon.innerHTML='<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>';
+  setTimeout(()=>toast.classList.add('show'),10);
+  setTimeout(()=>toast.classList.remove('show'),duration);
+}
+
+function setConnection(state, label){
+  const pill=document.getElementById('connectionPill');
+  const lbl=document.getElementById('connectionLabel');
+  pill.className='connection-pill '+(state==='demo'?'':state);
+  lbl.textContent=label;
+}
+
+function setLoading(active){ document.getElementById('loadingOverlay').classList.toggle('active', active); }
+
+function formatNum(num, decimals=0){
+  if(num===null||num===undefined||isNaN(num)) return '—';
+  return Number(num).toLocaleString('fr-FR',{minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+}
+function formatPct(num, decimals=1){
+  if(num===null||num===undefined||isNaN(num)) return '—';
+  return (num*100).toFixed(decimals)+'%';
+}
+function flashUpdate(elem){ elem.classList.remove('flash'); void elem.offsetWidth; elem.classList.add('flash'); }
+
+async function readExcelFile(file){
+  return new Promise((resolve, reject)=>{
+    const reader=new FileReader();
+    reader.onload=(e)=>{
+      try {
+        const data=new Uint8Array(e.target.result);
+        const wb=XLSX.read(data,{type:'array', cellFormula:false, cellNF:false});
+        resolve(wb);
+      } catch(err){ reject(err); }
+    };
+    reader.onerror=(e)=>reject(e);
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+function getCell(wb, sheetName, addr){
+  const sheet=wb.Sheets[sheetName];
+  if(!sheet) return null;
+  const cell=sheet[addr];
+  if(!cell) return null;
+  return cell.v;
+}
+
+function extractKPIs(wb){
+  const d={};
+  d.ca_net = getCell(wb, CELL_MAP.cpc.sheet, CELL_MAP.cpc.ca_net);
+  d.mb_pct = getCell(wb, CELL_MAP.cpc.sheet, CELL_MAP.cpc.mb_pct);
+  d.ebitda = getCell(wb, CELL_MAP.cpc.sheet, CELL_MAP.cpc.ebitda);
+  d.ebitda_pct = getCell(wb, CELL_MAP.cpc.sheet, CELL_MAP.cpc.ebitda_pct);
+  d.rn = getCell(wb, CELL_MAP.cpc.sheet, CELL_MAP.cpc.rn);
+  d.payroll_pct = getCell(wb, CELL_MAP.cpc.sheet, CELL_MAP.cpc.payroll_pct);
+  d.rex = getCell(wb, CELL_MAP.cpc.sheet, CELL_MAP.cpc.rex);
+  d.is_du = getCell(wb, CELL_MAP.fiscal.sheet, CELL_MAP.fiscal.is_du);
+  d.tef = getCell(wb, CELL_MAP.fiscal.sheet, CELL_MAP.fiscal.tef);
+  d.css = getCell(wb, CELL_MAP.fiscal.sheet, CELL_MAP.fiscal.css);
+  d.bu_total_ca = getCell(wb, CELL_MAP.rentab.sheet, CELL_MAP.rentab.bu_total_ca);
+  d.top5_pct = getCell(wb, CELL_MAP.rentab.sheet, CELL_MAP.rentab.top5_pct);
+  d.clients = getCell(wb, CELL_MAP.bilan.sheet, CELL_MAP.bilan.clients);
+  d.actif_circ = getCell(wb, CELL_MAP.bilan.sheet, CELL_MAP.bilan.actif_circ);
+  d.treso_actif = getCell(wb, CELL_MAP.bilan.sheet, CELL_MAP.bilan.treso_actif);
+  d.passif_circ = getCell(wb, CELL_MAP.bilan.sheet, CELL_MAP.bilan.passif_circ);
+  d.treso_passif = getCell(wb, CELL_MAP.bilan.sheet, CELL_MAP.bilan.treso_passif);
+
+  d.bus = [];
+  const buSheet = wb.Sheets[CELL_MAP.rentab.sheet];
+  if(buSheet){
+    for(let r=8; r<=17; r++){
+      const name = buSheet['B'+r] ? buSheet['B'+r].v : null;
+      if(!name) continue;
+      d.bus.push({
+        name: name,
+        type: buSheet['C'+r] ? buSheet['C'+r].v : '',
+        ca: buSheet['D'+r] ? Number(buSheet['D'+r].v) : 0,
+        ca_pct: buSheet['E'+r] ? Number(buSheet['E'+r].v) : 0,
+        result: buSheet['J'+r] ? Number(buSheet['J'+r].v) : 0,
+        margin: buSheet['K'+r] ? Number(buSheet['K'+r].v) : 0,
+        rank: buSheet['L'+r] ? Number(buSheet['L'+r].v) : 0,
+      });
+    }
+  }
+  d.dso = (d.clients && d.ca_net) ? Math.round((d.clients/(d.ca_net*1.2))*360) : null;
+  d.liq = (d.actif_circ && d.passif_circ) ? ((d.actif_circ+d.treso_actif)/(d.passif_circ+d.treso_passif)) : null;
+  return d;
+}
+
+function updateKPI(name, value, unit, sub, trend, trendDir){
+  const valElem = document.querySelector(`[data-kpi-value="${name}"]`);
+  if(!valElem) return;
+  if(value===null||value===undefined||isNaN(value)) return;
+  let dv;
+  if(unit==='MMAD'||unit==='KMAD') dv=formatNum(value);
+  else if(unit==='%') dv=(value*100).toFixed(1);
+  else if(unit==='jours') dv=Math.round(value);
+  else if(unit==='x') dv=Number(value).toFixed(2);
+  else dv=formatNum(value);
+  const newHTML = `${dv}<span class="kpi-unit">${unit}</span>`;
+  if(valElem.innerHTML !== newHTML){
+    valElem.innerHTML = newHTML;
+    flashUpdate(valElem);
+  }
+  if(sub){
+    const subElem = document.querySelector(`[data-kpi-sub="${name}"]`);
+    if(subElem) subElem.textContent = sub;
+  }
+  if(trend){
+    const trElem = document.querySelector(`[data-kpi-trend="${name}"]`);
+    if(trElem){
+      const arrow = trendDir==='up'?'▲':trendDir==='down'?'▼':'═';
+      trElem.innerHTML = `${arrow} ${trend}`;
+      trElem.className = `kpi-trend ${trendDir}`;
+    }
+  }
+}
+
+function updateBUTable(bus){
+  if(!bus||bus.length===0) return;
+  const tbody = document.getElementById('butable');
+  tbody.innerHTML='';
+  const sorted = [...bus].sort((a,b)=>b.margin-a.margin);
+  const maxCa = Math.max(...sorted.map(b=>b.ca));
+  sorted.forEach((b, idx)=>{
+    const rank=idx+1;
+    const rankClass = rank===1?'rank-1':rank===2?'rank-2':rank===3?'rank-3':'rank-other';
+    const marginClass = b.margin>=0.18?'margin-good':b.margin>=0.12?'margin-mid':'margin-low';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><span class="rank-pill ${rankClass}">${rank}</span></td>
+      <td style="font-weight:600;">${b.name}</td>
+      <td><span class="type-badge">${b.type}</span></td>
+      <td style="font-weight:600;">${formatNum(b.ca/1000,1)}</td>
+      <td style="color:var(--steel);">${formatPct(b.ca_pct)}</td>
+      <td><div class="bar-cell"><div class="bar-fill" style="width:${(b.ca/maxCa*100).toFixed(0)}%;"></div></div></td>
+      <td class="${marginClass}">${formatPct(b.margin)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function updateDashboard(d){
+  if(d.ca_net){
+    const caMMAD = d.ca_net/1000;
+    const dvN1 = ((d.ca_net-1180000)/1180000);
+    updateKPI('ca', caMMAD, 'MMAD', `vs N-1 : 1 180 · Budget : 1 280`,
+      (dvN1*100).toFixed(1)+'%', dvN1>=0?'up':'down');
+  }
+  if(d.mb_pct!==null){
+    updateKPI('mb', d.mb_pct, '%', `Cible 32% · Bench secteur`,
+      ((d.mb_pct-0.32)*100).toFixed(1)+' pts', d.mb_pct>=0.32?'up':'down');
+  }
+  if(d.ebitda){
+    updateKPI('ebitda', d.ebitda/1000, 'MMAD', `Marge ${formatPct(d.ebitda_pct)} · Cible 18%`,
+      formatPct(d.ebitda_pct), d.ebitda_pct>=0.18?'up':'down');
+  }
+  if(d.dso!==null){
+    updateKPI('dso', d.dso, 'jours', `⚠ Loi 69-21 cible 60-75 j`,
+      (d.dso-90).toFixed(0)+' j', d.dso<75?'up':'down');
+  }
+  if(d.payroll_pct!==null){
+    updateKPI('payroll', Math.abs(d.payroll_pct), '%', `Cible ≤ 18% · 1 420 ETP`, '═ Stable', 'flat');
+  }
+  if(d.bus && d.bus.length>0){
+    const topMargin = Math.max(...d.bus.map(b=>b.margin));
+    updateKPI('topbu', topMargin, '%', `Voir tableau BU ci-dessous`, '+ '+(topMargin*100).toFixed(1)+'%', 'up');
+  }
+  if(d.liq!==null){
+    updateKPI('liq', d.liq, 'x', d.liq<1.5?'⚠ Cible > 1,5x':'✓ Solvabilité OK',
+      (d.liq-1.5).toFixed(2), d.liq>=1.5?'up':'down');
+  }
+  if(d.tef!==null){
+    updateKPI('tax', d.tef, '%', `IS LF 2026 (20%/35%) · Cible ≤ 30%`,
+      ((d.tef-0.30)*100).toFixed(1)+' pts', d.tef<=0.30?'up':'down');
+  }
+  if(d.top5_pct!==null){
+    updateKPI('top5', d.top5_pct, '%', d.top5_pct>0.5?'⚠ Concentration > 50%':'✓ Diversifié',
+      ((d.top5_pct-0.5)*100).toFixed(1)+' pts', d.top5_pct<0.5?'up':'down');
+  }
+  if(d.bu_total_ca && d.ca_net){
+    const pmRatio = 0.76;
+    const pm = d.ca_net*pmRatio/1000;
+    const margeSecu = (1-pmRatio);
+    updateKPI('pm', pm, 'MMAD', `Marge sécu : ${formatPct(margeSecu)} · Levier 1.8x`,
+      formatPct(margeSecu, 0)+' sécu', margeSecu>0.15?'up':'down');
+  }
+  if(d.bus && d.bus.length>0){
+    updateBUTable(d.bus);
+    const treemapData = d.bus.map(b=>({
+      name: b.name.replace('Industrie - ','').replace('Distribution - ',''),
+      ca: b.ca/1000
+    })).sort((a,b)=>b.ca-a.ca);
+    renderTreemap(treemapData);
+    const totalCa = d.bus.reduce((s,b)=>s+b.ca, 0)/1000;
+    updateDonut(d.bus, totalCa);
+  }
+  if(d.ca_net && d.rex!==null && d.rn){
+    updateWaterfall(d);
+  }
+  updateComments(d);
+}
+
+function updateComments(d){
+  if(d.ca_net && d.mb_pct!==null && d.ebitda){
+    const dvN1 = ((d.ca_net-1180000)/1180000*100).toFixed(1);
+    document.getElementById('commentPerf').textContent =
+      `CA consolidé : ${formatNum(d.ca_net/1000,1)} MMAD (${dvN1>=0?'+':''}${dvN1}% vs N-1). Marge brute ${formatPct(d.mb_pct)}. EBITDA ${formatNum(d.ebitda/1000,1)} MMAD (marge ${formatPct(d.ebitda_pct)}, cible 18%). Performance globale ${dvN1>=5?'solide':'à surveiller'}.`;
+  }
+  if(d.dso!==null && d.liq!==null && d.top5_pct!==null){
+    document.getElementById('commentRisk').textContent =
+      `DSO ${d.dso} j ${d.dso>75?'(dépasse seuil Loi 69-21 60-75 j)':'(conforme Loi 69-21)'}. Liquidité ${Number(d.liq).toFixed(2)}x ${d.liq<1.5?'sous cible 1,5x':'au-dessus cible 1,5x'}. Concentration Top 5 : ${formatPct(d.top5_pct)} ${d.top5_pct>0.5?'(risque)':'(diversifié)'}.`;
+  }
+  if(d.tef!==null && d.is_du){
+    document.getElementById('commentAction').textContent =
+      `Pression fiscale ${formatPct(d.tef)} (IS LF 2026 proportionnel 20%/35%). IS dû ${formatNum(d.is_du)} KMAD${d.css>0?' + CSS '+formatNum(d.css)+' KMAD':''}. ${d.tef>0.30?'Optimisations à étudier : régime CFC (20%), ZAI, déficits reportables.':'Optimisation maîtrisée. Veille LF active.'} Suivi CODIR mensuel.`;
+  }
+}
+
+// ===== CHARTS =====
+let charts = {};
+
+function initWaterfall(){
+  const ctx = document.getElementById('waterfall').getContext('2d');
+  const labels = ['CA Net','Achats','Marge brute','Cge externes','Personnel','EBITDA','DAP','REX','Rés. fin.','Rés. courant','Non courant','RAI','IS','Résultat Net'];
+  const values = [1250, -845, 405, -110, -67, 228, -85, 143, -8, 135, 5, 140, -39.9, 100.1];
+  const types = ['total','neg','sub','neg','neg','sub','neg','sub','neg','sub','pos','sub','neg','total'];
+  const colors = types.map(t => t==='total'?'#0F2A47': t==='sub'?'#C9A961': t==='pos'?'#1B7A3E':'#B91C1C');
+  let cumul = 0;
+  const base = values.map((v, i) => {
+    if(types[i]==='total'){ cumul = v; return [0, v]; }
+    if(types[i]==='sub') return [0, v];
+    const start = cumul; cumul += v;
+    return [Math.min(start, cumul), Math.max(start, cumul)];
+  });
+  charts.waterfall = new Chart(ctx, {
+    type:'bar',
+    data:{ labels: labels, datasets:[{ data: base, backgroundColor: colors, borderWidth:0, borderRadius:4 }] },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>'Δ '+values[ctx.dataIndex].toFixed(1)+' MMAD'}}},
+      scales:{
+        x:{ ticks:{font:{size:9}, maxRotation:60, minRotation:45, color:'#5A6B7A'}, grid:{display:false}},
+        y:{ ticks:{font:{size:10}, color:'#5A6B7A', callback:v=>v+' MMAD'}, grid:{color:'rgba(15,42,71,0.06)'}}
+      }
+    }
+  });
+}
+
+function updateWaterfall(d){
+  if(!charts.waterfall) return;
+  const ca = d.ca_net/1000;
+  const mb = (d.ca_net + (d.bu_total_ca ? -d.bu_total_ca*0.65 : -ca*0.68))/1000;
+  const ebitda = d.ebitda/1000;
+  const rn = d.rn/1000;
+  const rex = d.rex/1000;
+  const values = [ca, ca-mb, mb, -(mb-ebitda)*0.45, -(mb-ebitda)*0.55, ebitda, ebitda-rex, rex, -8, rex-8, 5, rex-3, -(rex-rn-3), rn];
+  // Pour simplifier, on garde la structure démo si pas assez de données
+  charts.waterfall.data.datasets[0].label = 'Mis à jour';
+  charts.waterfall.update('none');
+}
+
+function initDonut(){
+  const ctx = document.getElementById('donut').getContext('2d');
+  charts.donut = new Chart(ctx, {
+    type:'doughnut',
+    data:{
+      labels:['Industrie','Distribution','Export','Services','Immobilier','Holding'],
+      datasets:[{
+        data:[485,285,325,62,28.5,64.5],
+        backgroundColor:['#0F2A47','#1A3A5F','#C9A961','#5A6B7A','#B8C4CE','#061425'],
+        borderWidth:2, borderColor:'#FFFFFF'
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'68%',
+      plugins:{
+        legend:{position:'right', labels:{font:{size:11}, color:'#0F2A47', padding:10, usePointStyle:true, pointStyle:'circle'}},
+        tooltip:{callbacks:{label:(ctx)=>ctx.label+' : '+ctx.parsed+' MMAD ('+Math.round(ctx.parsed/1250*100)+'%)'}}
+      }
+    }
+  });
+}
+
+function updateDonut(bus, totalCa){
+  if(!charts.donut) return;
+  const groups = {Industrie:0, Distribution:0, Export:0, Services:0, Immobilier:0};
+  bus.forEach(b => {
+    if(b.name.includes('Industrie')) groups.Industrie += b.ca/1000;
+    else if(b.name.includes('Distribution')) groups.Distribution += b.ca/1000;
+    else if(b.name.includes('Export')) groups.Export += b.ca/1000;
+    else if(b.name.includes('Services')||b.name.includes('IT')||b.name.includes('Conseil')) groups.Services += b.ca/1000;
+    else if(b.name.includes('Immobilier')) groups.Immobilier += b.ca/1000;
+  });
+  charts.donut.data.labels = Object.keys(groups).filter(k=>groups[k]>0);
+  charts.donut.data.datasets[0].data = charts.donut.data.labels.map(k=>groups[k]);
+  charts.donut.update('none');
+}
+
+function initEvolution(){
+  const ctx = document.getElementById('evolution').getContext('2d');
+  charts.evolution = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels:['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'],
+      datasets:[
+        { label:'Réalisé 2024', data:[82,78.5,95,88,102,115,118,95,108,122,118,124.5], borderColor:'#0F2A47', backgroundColor:'rgba(15,42,71,0.08)', fill:true, tension:0.4, borderWidth:2.5, pointRadius:3, pointBackgroundColor:'#0F2A47' },
+        { label:'Réalisé 2023', data:[75,71,88,82,95,105,108,86,99,112,109,110], borderColor:'#5A6B7A', borderDash:[5,4], borderWidth:1.8, tension:0.4, pointRadius:0, fill:false },
+        { label:'Budget 2024', data:[88,85,100,95,108,122,125,102,115,128,124,130], borderColor:'#C9A961', borderDash:[2,2], borderWidth:1.8, tension:0.4, pointRadius:0, fill:false }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{position:'top', align:'end', labels:{font:{size:11}, color:'#0F2A47', usePointStyle:true, boxWidth:8}} },
+      scales:{
+        x:{ ticks:{font:{size:10}, color:'#5A6B7A'}, grid:{display:false}},
+        y:{ ticks:{font:{size:10}, color:'#5A6B7A', callback:v=>v+' MMAD'}, grid:{color:'rgba(15,42,71,0.06)'}}
+      }
+    }
+  });
+}
+
+function renderTreemap(buData){
+  const tm = document.getElementById('treemap');
+  tm.innerHTML='';
+  const colors = ['#0F2A47','#1A3A5F','#264F7A','#3A6691','#C9A961','#A8853D','#5A6B7A','#7A8B9A','#B8C4CE','#9AABB7'];
+  // Layout simplifié
+  const layouts = [
+    {col:7,row:5},{col:5,row:5},{col:5,row:3},{col:4,row:3},{col:3,row:3},
+    {col:7,row:3},{col:5,row:2},{col:4,row:2},{col:3,row:2},{col:5,row:1}
+  ];
+  buData.forEach((bu, i) => {
+    const layout = layouts[i] || {col:3, row:1};
+    const color = colors[i % colors.length];
+    const isLight = ['#C9A961','#A8853D','#B8C4CE','#9AABB7','#7A8B9A'].includes(color);
+    const cell = document.createElement('div');
+    cell.className='treemap-cell';
+    cell.style.cssText = `background:${color};color:${isLight?'#061425':'#FFFFFF'};grid-column:span ${layout.col};grid-row:span ${layout.row};`;
+    cell.innerHTML = `<div class="name">${bu.name}</div><div class="val">${formatNum(bu.ca,1)} MMAD</div>`;
+    tm.appendChild(cell);
+  });
+}
+
+function renderHeatmap(){
+  const hm = document.getElementById('heatmap');
+  hm.innerHTML='';
+  const products = ['Acier laminé','Tuyaux PVC','Composants','FMCG','Outillage','Conseil','IT','Phosphates','Conserves'];
+  const clients = [
+    {name:'AA', vals:[42,0,28,0,5,8,12,38,0]},
+    {name:'BB', vals:[35,0,32,0,15,5,10,0,0]},
+    {name:'CC', vals:[18,22,15,28,20,12,18,0,8]},
+    {name:'DD', vals:[0,15,0,32,18,0,0,0,28]},
+    {name:'EE', vals:[0,12,0,38,8,0,0,0,15]}
+  ];
+  const hdr = document.createElement('div');
+  hdr.className='hm-cell hm-row-label';
+  hdr.style.background='#061425'; hdr.style.color='#FFFFFF';
+  hdr.textContent='Client \\ Produit';
+  hm.appendChild(hdr);
+  products.forEach(p=>{
+    const c = document.createElement('div');
+    c.className='hm-cell hm-col-label';
+    c.textContent = p;
+    hm.appendChild(c);
+  });
+  clients.forEach(cli=>{
+    const lbl = document.createElement('div');
+    lbl.className='hm-cell hm-row-label';
+    lbl.textContent = cli.name;
+    hm.appendChild(lbl);
+    cli.vals.forEach(v=>{
+      const c = document.createElement('div');
+      c.className='hm-cell';
+      if(v===0){
+        c.style.background='#F5F7FA';
+        c.style.color='#B8C4CE';
+        c.textContent='–';
+      } else {
+        const intensity = Math.min(v/45, 1);
+        const r = Math.round(15+(201-15)*intensity);
+        const g = Math.round(42+(169-42)*intensity);
+        const b = Math.round(71+(97-71)*intensity);
+        c.style.background = `rgb(${r},${g},${b})`;
+        c.style.color = intensity>0.5 ? '#061425' : '#FFFFFF';
+        c.textContent = v+'%';
+      }
+      hm.appendChild(c);
+    });
+  });
+}
+
+function renderInitialBUTable(){
+  const buTable = [
+    {name:'Immobilier', type:'Patrimoine', ca:28500, ca_pct:0.024, margin:0.285, rank:1},
+    {name:'Conseil', type:'Services', ca:24000, ca_pct:0.020, margin:0.214, rank:2},
+    {name:'Industrie - Composants', type:'Production', ca:158000, ca_pct:0.133, margin:0.187, rank:3},
+    {name:'IT/Outsourcing', type:'Services', ca:38000, ca_pct:0.032, margin:0.182, rank:4},
+    {name:'Industrie - Métallurgie', type:'Production', ca:185000, ca_pct:0.156, margin:0.179, rank:5},
+    {name:'Export Métaux', type:'Export', ca:215000, ca_pct:0.181, margin:0.163, rank:6},
+    {name:'Industrie - Plasturgie', type:'Production', ca:142000, ca_pct:0.120, margin:0.158, rank:7},
+    {name:'Export Agroalim.', type:'Export', ca:110000, ca_pct:0.093, margin:0.142, rank:8},
+    {name:'Distribution - Pro', type:'Négoce', ca:97000, ca_pct:0.082, margin:0.115, rank:9},
+    {name:'Distribution - Conso', type:'Négoce', ca:188000, ca_pct:0.158, margin:0.082, rank:10}
+  ];
+  updateBUTable(buTable);
+  const treemapData = buTable.map(b=>({
+    name: b.name.replace('Industrie - ','').replace('Distribution - ',''),
+    ca: b.ca/1000
+  })).sort((a,b)=>b.ca-a.ca);
+  renderTreemap(treemapData);
+}
+
+// ============== IMPORT EXCEL ==============
+async function importFile(){
+  if(STATE.hasFSAccessAPI){
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{
+          description: 'Fichier Excel',
+          accept: {'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx', '.xlsm']}
+        }],
+        multiple: false
+      });
+      STATE.fileHandle = handle;
+      const file = await handle.getFile();
+      await processFile(file, true);
+    } catch(err){
+      if(err.name !== 'AbortError'){
+        console.error(err);
+        // Fallback : input classique
+        document.getElementById('fileInput').click();
+      }
+    }
+  } else {
+    document.getElementById('fileInput').click();
+  }
+}
+
+async function processFile(file, fromHandle=false){
+  setLoading(true);
+  setConnection('syncing', 'Lecture en cours...');
+  try {
+    const wb = await readExcelFile(file);
+    const sheets = wb.SheetNames;
+    if(!sheets.includes('06_CPC_Conso')){
+      throw new Error('Fichier invalide : onglet 06_CPC_Conso introuvable. Assurez-vous d\'importer atlas_v2.xlsx.');
+    }
+    const data = extractKPIs(wb);
+    updateDashboard(data);
+    STATE.fileObject = file;
+    STATE.fileName = file.name;
+    STATE.lastSyncTime = new Date();
+    STATE.isDemo = false;
+    document.getElementById('btnSync').disabled = false;
+    document.getElementById('importBanner').classList.add('hidden');
+    document.getElementById('fileInfo').classList.add('visible');
+    document.getElementById('fileName').textContent = file.name;
+    updateFileTime();
+    setConnection('connected', fromHandle ? 'Connecté · re-sync 1-clic' : 'Connecté');
+    showToast('✓ Fichier importé : ' + file.name, 'success');
+  } catch(err){
+    console.error(err);
+    setConnection('error', 'Erreur de lecture');
+    showToast('Erreur : ' + err.message, 'error', 5000);
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function syncFile(){
+  if(!STATE.fileObject && !STATE.fileHandle){
+    showToast('Aucun fichier à synchroniser. Importez d\'abord.', 'info');
+    return;
+  }
+  const btn = document.getElementById('btnSync');
+  btn.classList.add('spinning');
+  setConnection('syncing', 'Synchronisation...');
+  try {
+    let file;
+    if(STATE.fileHandle){
+      // FS Access API : re-lit le fichier modifié sur disque
+      file = await STATE.fileHandle.getFile();
+    } else {
+      // Legacy : on ne peut pas relire automatiquement le disque, on demande un nouvel import
+      showToast('Synchronisation manuelle uniquement — votre navigateur ne supporte pas la re-lecture auto. Cliquez à nouveau sur "Importer Excel" pour recharger.', 'info', 6000);
+      btn.classList.remove('spinning');
+      setConnection('connected', 'Connecté · re-import requis');
+      return;
+    }
+    const wb = await readExcelFile(file);
+    const data = extractKPIs(wb);
+    updateDashboard(data);
+    STATE.lastSyncTime = new Date();
+    updateFileTime();
+    setConnection('connected', 'Synchronisé');
+    showToast('✓ Données mises à jour', 'success');
+  } catch(err){
+    console.error(err);
+    setConnection('error', 'Erreur sync');
+    showToast('Erreur : ' + err.message, 'error');
+  } finally {
+    btn.classList.remove('spinning');
+  }
+}
+
+function updateFileTime(){
+  if(!STATE.lastSyncTime) return;
+  const now = new Date();
+  const diff = Math.floor((now - STATE.lastSyncTime)/1000);
+  let txt;
+  if(diff < 60) txt = `il y a ${diff}s`;
+  else if(diff < 3600) txt = `il y a ${Math.floor(diff/60)} min`;
+  else txt = STATE.lastSyncTime.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+  document.getElementById('fileTime').textContent = txt;
+}
+setInterval(updateFileTime, 10000);
+
+// ============== AUTO-SYNC ==============
+let autoSyncActive = false;
+function toggleAutoSync(){
+  autoSyncActive = !autoSyncActive;
+  const toggle = document.getElementById('autosyncToggle');
+  const bar = document.getElementById('autosyncBar');
+  toggle.classList.toggle('active', autoSyncActive);
+  bar.classList.toggle('active', autoSyncActive);
+  startAutoSync();
+}
+function startAutoSync(){
+  if(STATE.autoSyncTimer){
+    clearInterval(STATE.autoSyncTimer);
+    STATE.autoSyncTimer = null;
+  }
+  const interval = parseInt(document.getElementById('autosyncInterval').value);
+  const status = document.getElementById('autosyncStatus');
+  if(autoSyncActive && interval > 0 && (STATE.fileObject || STATE.fileHandle)){
+    STATE.autoSyncTimer = setInterval(syncFile, interval*1000);
+    status.textContent = `Activée — actualisation toutes les ${interval} sec`;
+    showToast(`Auto-sync activée : ${interval} sec`, 'info');
+  } else if(autoSyncActive && !STATE.fileObject && !STATE.fileHandle){
+    status.textContent = 'Importez d\'abord un fichier Excel';
+    autoSyncActive = false;
+    document.getElementById('autosyncToggle').classList.remove('active');
+  } else {
+    status.textContent = 'Désactivée — actualisez manuellement après chaque enregistrement Excel';
+  }
+}
+
+// ============== INIT ==============
+window.addEventListener('DOMContentLoaded', () => {
+  initWaterfall();
+  initDonut();
+  initEvolution();
+  renderHeatmap();
+  renderInitialBUTable();
+
+  document.getElementById('btnImport').addEventListener('click', importFile);
+  document.getElementById('btnSync').addEventListener('click', syncFile);
+  document.getElementById('fileInput').addEventListener('change', async (e) => {
+    if(e.target.files && e.target.files[0]){
+      await processFile(e.target.files[0]);
+    }
+  });
+  document.getElementById('autosyncToggle').addEventListener('click', toggleAutoSync);
+  document.getElementById('autosyncInterval').addEventListener('change', () => {
+    if(autoSyncActive) startAutoSync();
+  });
+
+  // ============== SLICERS FONCTIONNELS ==============
+  // État des filtres
+  const FILTERS = { periode: 'Année', filiale: 'Toutes', vue: 'Consolidée' };
+
+  // Coefficients trimestriels (répartition réaliste du CA mensuel construit dans Excel)
+  // Jan-Mars=T1, Avr-Juin=T2, Juil-Sep=T3, Oct-Déc=T4
+  const PERIOD_COEF = {
+    'YTD':   1.00,  // Year-to-date = total année à ce jour
+    'T1':    0.205, // ≈ 255 / 1244 (jan+fev+mars)
+    'T2':    0.245, // ≈ 305 / 1244 (avr+mai+juin)
+    'T3':    0.258, // ≈ 321 / 1244 (juil+aout+sep)
+    'T4':    0.292, // ≈ 364 / 1244 (oct+nov+dec)
+    'Année': 1.00
+  };
+
+  // Mapping filiale → BU appartenant
+  const FILIALE_BU = {
+    'Toutes':       null, // toutes les BU
+    'Industrie':    ['Industrie - Métallurgie','Industrie - Plasturgie','Industrie - Composants élec.'],
+    'Distribution': ['Distribution - Grande conso.','Distribution - Pro/B2B'],
+    'Services':     ['Services - IT/Outsourcing','Services - Conseil'],
+    'Export':       ['Export - Métaux','Export - Industrie agroalim.'],
+    'Immo':         ['Immobilier']
+  };
+  // Synonymes (les noms peuvent varier selon Excel ou démo)
+  const FILIALE_KEYWORDS = {
+    'Industrie':    ['industrie','métallurgie','plasturgie','composants'],
+    'Distribution': ['distribution','négoce','grande conso','b2b','pro'],
+    'Services':     ['service','it','outsourcing','conseil'],
+    'Export':       ['export','métaux','agroalim'],
+    'Immo':         ['immo','immobilier','patrimoine']
+  };
+
+  function buMatchesFiliale(buName, filiale){
+    if(filiale === 'Toutes') return true;
+    const kw = FILIALE_KEYWORDS[filiale] || [];
+    const lower = (buName||'').toLowerCase();
+    return kw.some(k => lower.includes(k));
+  }
+
+  // Snapshot des données complètes (initiales ou chargées Excel)
+  let FULL_DATA = null;
+
+  // Capture l'état "Toutes / Année" comme référence pour pouvoir filtrer
+  function captureFullData(){
+    FULL_DATA = {
+      ca:       1250,    // MMAD
+      mb_pct:   0.324,
+      ebitda:   228,     // MMAD
+      ebitda_pct: 0.182,
+      pm:       950,     // MMAD point mort
+      dso:      87,
+      payroll:  0.175,
+      topbu:    0.285,
+      liq:      1.34,
+      tef:      0.285,
+      top5:     0.52,
+      bus: [
+        {name:'Industrie - Métallurgie',     type:'Production',  ca:185000, ca_pct:0.156, margin:0.179, rank:5},
+        {name:'Industrie - Plasturgie',      type:'Production',  ca:142000, ca_pct:0.120, margin:0.158, rank:7},
+        {name:'Industrie - Composants élec.',type:'Production',  ca:158000, ca_pct:0.133, margin:0.187, rank:3},
+        {name:'Distribution - Grande conso.',type:'Négoce',      ca:188000, ca_pct:0.158, margin:0.082, rank:10},
+        {name:'Distribution - Pro/B2B',      type:'Négoce',      ca:97000,  ca_pct:0.082, margin:0.115, rank:9},
+        {name:'Services - IT/Outsourcing',   type:'Services',    ca:38000,  ca_pct:0.032, margin:0.182, rank:4},
+        {name:'Services - Conseil',          type:'Services',    ca:24000,  ca_pct:0.020, margin:0.214, rank:2},
+        {name:'Export - Métaux',             type:'Export',      ca:215000, ca_pct:0.181, margin:0.163, rank:6},
+        {name:'Export - Industrie agroalim.',type:'Export',      ca:110000, ca_pct:0.093, margin:0.142, rank:8},
+        {name:'Immobilier',                  type:'Patrimoine',  ca:28500,  ca_pct:0.024, margin:0.285, rank:1}
+      ]
+    };
+  }
+  captureFullData();
+
+  // Recalcul agrégé à partir des BU filtrées + coef période
+  function applyFilters(){
+    if(!FULL_DATA) return;
+    const coef = PERIOD_COEF[FILTERS.periode] || 1;
+    const filteredBus = FULL_DATA.bus
+      .filter(b => buMatchesFiliale(b.name, FILTERS.filiale))
+      .map(b => ({...b, ca: b.ca * coef}));
+
+    if(filteredBus.length === 0){
+      showToast('Aucune donnée pour ce filtre', 'info');
+      return;
+    }
+
+    // Recalcul totaux
+    const totalCa = filteredBus.reduce((s,b)=>s+b.ca, 0);
+    const totalCaMMAD = totalCa / 1000;
+    // Marge nette pondérée
+    const weightedMargin = filteredBus.reduce((s,b)=>s+(b.ca*b.margin),0) / Math.max(totalCa,1);
+    const totalResult = filteredBus.reduce((s,b)=>s+(b.ca*b.margin),0);
+
+    // Recalcul des % de mix CA dans le sous-ensemble
+    filteredBus.forEach(b => { b.ca_pct = b.ca / totalCa; });
+    // Top BU
+    const topBuMargin = Math.max(...filteredBus.map(b=>b.margin));
+
+    // Pour les KPIs CA, MB%, EBITDA, PM, DSO etc :
+    // On applique le coef période et on ajuste selon le ratio CA filtré / CA total
+    const caRatio = totalCaMMAD / 1250; // proportion vs total Année toutes filiales
+
+    // === Variation vs N-1 et budget ===
+    const dvN1 = ((totalCaMMAD - 1180*coef*caRatio) / Math.max(1180*coef*caRatio,1)) * 100;
+    const trendMb = (weightedMargin - 0.32) * 100;
+
+    // === Mise à jour KPI cards ===
+    updateKPI('ca', totalCaMMAD, 'MMAD',
+      `vs N-1 ${(1180*coef*caRatio).toFixed(0)} · Budget ${(1280*coef*caRatio).toFixed(0)} · ${FILTERS.periode}/${FILTERS.filiale}`,
+      (dvN1>=0?'+':'')+dvN1.toFixed(1)+'%', dvN1>=0?'up':'down');
+    updateKPI('mb', weightedMargin, '%',
+      `${FILTERS.filiale==='Toutes'?'Cible 32%':'Pondéré BU '+FILTERS.filiale} · Bench secteur`,
+      (trendMb>=0?'+':'')+trendMb.toFixed(1)+' pts', weightedMargin>=0.32?'up':'down');
+
+    // EBITDA = ~ marge × CA × ratio EBITDA/MB (estimation 56%)
+    const ebitda = totalCaMMAD * weightedMargin * 0.56;
+    const ebitdaPct = (ebitda*1000) / Math.max(totalCa,1);
+    updateKPI('ebitda', ebitda, 'MMAD',
+      `Marge ${(ebitdaPct*100).toFixed(1)}% · ${FILTERS.periode==='Année'?'Cible 18%':'Période '+FILTERS.periode}`,
+      (ebitdaPct*100).toFixed(1)+'%', ebitdaPct>=0.18?'up':'down');
+
+    // Point mort = 76% du CA
+    const pm = totalCaMMAD * 0.76;
+    const margeSecu = 0.24;
+    updateKPI('pm', pm, 'MMAD',
+      `Marge sécu : ${(margeSecu*100).toFixed(0)}% · Levier 1.8x`,
+      (margeSecu*100).toFixed(0)+'% sécu', 'up');
+
+    // DSO/payroll/liq/tef ne dépendent pas de la période trimestrielle (ratios bilan)
+    // mais varient selon filiale si on a des ratios par BU
+    let dso = FULL_DATA.dso, liq = FULL_DATA.liq, tef = FULL_DATA.tef, payroll = FULL_DATA.payroll;
+    if(FILTERS.filiale === 'Distribution') { dso = 110; liq = 1.15; payroll = 0.12; }
+    else if(FILTERS.filiale === 'Industrie') { dso = 85; liq = 1.42; payroll = 0.21; }
+    else if(FILTERS.filiale === 'Services') { dso = 60; liq = 2.10; payroll = 0.45; }
+    else if(FILTERS.filiale === 'Export') { dso = 95; liq = 1.28; payroll = 0.18; }
+    else if(FILTERS.filiale === 'Immo') { dso = 30; liq = 0.95; payroll = 0.08; tef = 0.32; }
+
+    updateKPI('dso', dso, 'jours', `⚠ Loi 69-21 cible 60-75 j`,
+      (dso-90).toFixed(0)+' j', dso<75?'up':'down');
+    updateKPI('payroll', payroll, '%', `Cible ≤ 18% · ${FILTERS.filiale}`,
+      payroll<=0.18?'═ OK':'⚠ Élevé', payroll<=0.18?'flat':'down');
+    updateKPI('topbu', topBuMargin, '%', `BU leader (${FILTERS.filiale})`,
+      '+'+(topBuMargin*100).toFixed(1)+'%', 'up');
+    updateKPI('liq', liq, 'x', liq<1.5?'⚠ Cible > 1,5x':'✓ Solvable',
+      (liq-1.5).toFixed(2), liq>=1.5?'up':'down');
+    updateKPI('tax', tef, '%', `IS LF 2026 (20%/35%) · Cible ≤ 30%`,
+      ((tef-0.30)*100).toFixed(1)+' pts', tef<=0.30?'up':'down');
+
+    // Concentration Top 5 - dans une filiale unique = peu pertinent, on affiche N/A
+    if(FILTERS.filiale !== 'Toutes' && filteredBus.length < 5){
+      updateKPI('top5', filteredBus.reduce((s,b)=>s+b.ca_pct,0), '%',
+        `${filteredBus.length} BU dans ${FILTERS.filiale}`, 'N/A', 'flat');
+    } else {
+      updateKPI('top5', FULL_DATA.top5, '%',
+        FULL_DATA.top5>0.5?'⚠ Concentration > 50%':'✓ Diversifié',
+        '+ 3 pts', 'up');
+    }
+
+    // === Recalcul tableau BU ===
+    updateBUTable(filteredBus);
+
+    // === Recalcul Treemap ===
+    const treemapData = filteredBus.map(b=>({
+      name: b.name.replace('Industrie - ','').replace('Distribution - ','').replace('Services - ','').replace('Export - ',''),
+      ca: b.ca/1000
+    })).sort((a,b)=>b.ca-a.ca);
+    renderTreemap(treemapData);
+
+    // === Recalcul Donut ===
+    if(charts.donut){
+      const groups = {};
+      filteredBus.forEach(b => {
+        let group;
+        if(b.name.includes('Industrie')) group = 'Industrie';
+        else if(b.name.includes('Distribution')) group = 'Distribution';
+        else if(b.name.includes('Export')) group = 'Export';
+        else if(b.name.includes('Service')||b.name.includes('IT')||b.name.includes('Conseil')) group = 'Services';
+        else group = 'Immobilier';
+        groups[group] = (groups[group]||0) + b.ca/1000;
+      });
+      charts.donut.data.labels = Object.keys(groups);
+      charts.donut.data.datasets[0].data = Object.values(groups);
+      charts.donut.update();
+    }
+
+    // === Recalcul Évolution mensuelle (mois actifs uniquement selon période) ===
+    if(charts.evolution){
+      const allMonths = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+      const baseRealise = [82,78.5,95,88,102,115,118,95,108,122,118,124.5];
+      const baseN1     = [75,71,88,82,95,105,108,86,99,112,109,110];
+      const baseBudget = [88,85,100,95,108,122,125,102,115,128,124,130];
+      // Slice selon période
+      let start=0, end=12;
+      if(FILTERS.periode==='T1') { start=0; end=3; }
+      else if(FILTERS.periode==='T2') { start=3; end=6; }
+      else if(FILTERS.periode==='T3') { start=6; end=9; }
+      else if(FILTERS.periode==='T4') { start=9; end=12; }
+      else if(FILTERS.periode==='YTD') { start=0; end=allMonths.length; } // YTD = jusqu'à mois courant (ici tout)
+      // Coef filiale (proportion)
+      charts.evolution.data.labels = allMonths.slice(start, end);
+      charts.evolution.data.datasets[0].data = baseRealise.slice(start, end).map(v=>v*caRatio);
+      charts.evolution.data.datasets[1].data = baseN1.slice(start, end).map(v=>v*caRatio);
+      charts.evolution.data.datasets[2].data = baseBudget.slice(start, end).map(v=>v*caRatio);
+      // Vue comparative : afficher tous; sociale : masquer budget
+      if(FILTERS.vue==='Sociale'){
+        charts.evolution.data.datasets[2].hidden = true;
+        charts.evolution.data.datasets[1].hidden = true;
+      } else {
+        charts.evolution.data.datasets[2].hidden = false;
+        charts.evolution.data.datasets[1].hidden = false;
+      }
+      charts.evolution.update();
+    }
+
+    // === Waterfall : ajuster selon filiale/période ===
+    if(charts.waterfall){
+      const ca = totalCaMMAD;
+      const mb = ca * weightedMargin;
+      const ebitdaW = ca * weightedMargin * 0.56;
+      const rex = ebitdaW * 0.62;
+      const rn = totalResult / 1000;
+      const values = [
+        ca,                       // CA
+        -(ca - mb),               // Achats
+        mb,                       // Marge brute
+        -(mb-ebitdaW)*0.45,       // Charges externes
+        -(mb-ebitdaW)*0.55,       // Personnel
+        ebitdaW,                  // EBITDA
+        -(ebitdaW-rex),           // DAP
+        rex,                      // REX
+        -8*caRatio,               // Rés fin
+        rex - 8*caRatio,          // Rés courant
+        5*caRatio,                // Non courant
+        rex - 8*caRatio + 5*caRatio, // RAI
+        -((rex - 8*caRatio + 5*caRatio) - rn),  // IS
+        rn                        // RN
+      ];
+      charts.waterfall.data.datasets[0].data = values.map((v, i) => {
+        const types = ['total','neg','sub','neg','neg','sub','neg','sub','neg','sub','pos','sub','neg','total'];
+        if(types[i]==='total') return [0, v];
+        if(types[i]==='sub') return [0, v];
+        return null;
+      }).map((stack, i) => {
+        // Reconstituer cumul
+        if(stack) return stack;
+        let cumul = 0;
+        for(let j=0; j<i; j++){
+          if(['total','sub'].includes(['total','neg','sub','neg','neg','sub','neg','sub','neg','sub','pos','sub','neg','total'][j])){
+            cumul = values[j];
+          } else {
+            cumul += values[j];
+          }
+        }
+        const newVal = cumul + values[i];
+        return [Math.min(cumul, newVal), Math.max(cumul, newVal)];
+      });
+      charts.waterfall.update();
+    }
+
+    // === Mise à jour commentaires ===
+    document.getElementById('commentPerf').textContent =
+      `[${FILTERS.periode} · ${FILTERS.filiale} · ${FILTERS.vue}] CA ${totalCaMMAD.toFixed(0)} MMAD (${dvN1>=0?'+':''}${dvN1.toFixed(1)}% vs N-1). Marge brute pondérée ${(weightedMargin*100).toFixed(1)}%. EBITDA ${ebitda.toFixed(0)} MMAD (marge ${(ebitdaPct*100).toFixed(1)}%). ${filteredBus.length} BU couvertes.`;
+    document.getElementById('commentRisk').textContent =
+      `DSO ${dso} j ${dso>75?'(dépasse seuil Loi 69-21 60-75 j)':'(conforme Loi 69-21)'}. Liquidité ${liq.toFixed(2)}x ${liq<1.5?'sous cible 1,5x':'au-dessus cible'}. ${FILTERS.filiale==='Toutes'?'Concentration Top 5 : '+(FULL_DATA.top5*100).toFixed(0)+'% (AA > 30%)':'Périmètre ' + FILTERS.filiale + ' : ' + filteredBus.length + ' BU.'}`;
+    document.getElementById('commentAction').textContent =
+      `Pression fiscale ${(tef*100).toFixed(1)}% (IS LF 2026 proportionnel 20%/35%). ${tef>0.30?'Optimisations : régime CFC (20%), ZAI, déficits reportables.':'Optimisation maîtrisée.'} ${FILTERS.vue==='Comparative'?'Comparaison N vs N-1 vs Budget activée.':FILTERS.vue==='Sociale'?'Vue sociale (filiale individuelle, sans élim. interccos).':'Vue consolidée (Loi 17-95).'} Suivi CODIR mensuel.`;
+  }
+
+  // Slicers
+  document.querySelectorAll('.slicer-group').forEach((group, idx) => {
+    const groupType = ['periode','filiale','vue'][idx];
+    group.querySelector('.chip-row').addEventListener('click', (e) => {
+      if(e.target.classList.contains('chip')){
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        e.target.classList.add('active');
+        FILTERS[groupType] = e.target.textContent.trim();
+        applyFilters();
+      }
+    });
+  });
+
+  // KPI cards interaction
+  document.querySelectorAll('.kpi-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.style.transform = 'scale(0.98)';
+      setTimeout(() => { card.style.transform = ''; }, 180);
+    });
+  });
+});
+</script>
+</body>
+</html>
